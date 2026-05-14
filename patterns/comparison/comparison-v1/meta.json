@@ -1,0 +1,56 @@
+{
+    "id": "comparison-v1",
+    "pattern": "comparison",
+    "version": 1,
+  
+    "summary": "Vertical cards with colored inner borders, 2-3 items side by side",
+    "narrative_fit": "head-to-head comparison of 2-3 entities, position-coded by accent color",
+    "suits": ["projects-side-by-side", "alternatives", "options", "head-to-head"],
+    "avoid_when": ["sequential-progression", "single-item-focus", "more-than-3-options", "ranking"],
+    "tags": ["cards", "vertical", "side-by-side", "inner-borders", "compact"],
+    "density": "medium",
+    "complexity": 3,
+    "slide_purposes": ["cover_smartview", "project_execution"],
+  
+    "slots": [
+      {
+        "id": "title",
+        "type": "text",
+        "required": true,
+        "max_chars": 60,
+        "binding_hint": "smartview.name | project.name",
+        "description": "Main slide title"
+      },
+      {
+        "id": "subtitle",
+        "type": "text",
+        "required": false,
+        "max_chars": 100,
+        "binding_hint": "smartview.description",
+        "description": "Optional subtitle below the title"
+      },
+      {
+        "id": "cards",
+        "type": "list",
+        "required": true,
+        "min_items": 2,
+        "max_items": 3,
+        "binding_hint": "smartview.projects",
+        "description": "Entities being compared (2-3 projects side by side)",
+        "item_shape": {
+          "name":         { "type": "text",      "max_chars": 40,  "binding_hint": "[i].name" },
+          "owner":        { "type": "text",      "max_chars": 30,  "binding_hint": "[i].owner.name" },
+          "progress":     { "type": "number",    "format": "percentage", "binding_hint": "[i].progress" },
+          "description":  { "type": "multiline", "max_chars": 140, "binding_hint": "[i].description_text" },
+          "status_label": { "type": "text",      "max_chars": 24,  "binding_hint": "[i].status.label" }
+        }
+      }
+    ],
+  
+    "lineage": {
+      "created_by": "damianstetsonair",
+      "created_at": "2026-05-14",
+      "deprecated": false,
+      "replacement_id": null
+    }
+  }

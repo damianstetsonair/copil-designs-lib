@@ -1,0 +1,42 @@
+<!--
+  Variant: comparison-v1
+  Pattern: comparison
+  Suits: 2-3 vertical cards side by side with status-coded inner borders
+-->
+<div class="slide" data-slide-number="1">
+    <div class="top-bar"></div>
+  
+    <div class="header-zone">
+      <h1 class="main-title">{{slot:title}}</h1>
+      <p class="subtitle">{{slot:subtitle}}</p>
+    </div>
+  
+    <div class="content-zone">
+      <!-- design_pattern: comparison-v1 -->
+  
+      <div class="comparison-grid" data-slot="cards" data-min="2" data-max="3">
+        <article class="comparison-card" data-slot-row>
+          <header class="card-header">
+            <h2 class="card-title">{{slot:cards.name}}</h2>
+            <span class="card-owner">{{slot:cards.owner}}</span>
+          </header>
+  
+          <div class="card-metric">
+            <span class="metric-value">{{slot:cards.progress}}</span>
+            <span class="metric-label">progress</span>
+          </div>
+  
+          <p class="card-description">{{slot:cards.description}}</p>
+  
+          <footer class="card-footer">
+            <span class="card-status-pill">{{slot:cards.status_label}}</span>
+          </footer>
+        </article>
+      </div>
+    </div>
+  
+    <div class="footer-bar">
+      <span class="page-number">1</span>
+      <span class="logo">Powered by AirSaas</span>
+    </div>
+  </div>

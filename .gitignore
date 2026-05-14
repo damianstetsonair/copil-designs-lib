@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Editor scratch
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Local previews / scratch
+/_scratch/
+/_tmp/
